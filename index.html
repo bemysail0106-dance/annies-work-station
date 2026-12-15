@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff9f2">
+  <meta name="description" content="Annie's work station — a personal creative workspace for plans, ideas, assets, and reflections.">
+  <title>Annie's work station</title>
+  <link rel="icon" href="assets/dog-workbench/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="assets/dog-workbench/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="assets/dog-workbench/apple-touch-icon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <header class="topbar panel">
+      <button class="brand" type="button" data-action="navigate" data-module="home" aria-label="Go to home">
+        <img class="brand-mark" src="assets/dog-workbench/avatar.png" width="46" height="46" alt="" draggable="false">
+        <span class="brand-name">Annie<span>’</span>s work station</span>
+      </button>
+      <button id="global-search" class="global-search" type="button" data-action="global-search">
+        <span class="icon" aria-hidden="true">⌕</span>
+        <span>Search your workspace</span>
+        <kbd>Ctrl K</kbd>
+      </button>
+      <div class="top-actions">
+        <span class="local-badge"><span></span> Browser local</span>
+        <button class="icon-button" type="button" data-action="fullscreen" aria-label="Toggle fullscreen" title="Fullscreen">
+          <span aria-hidden="true">⛶</span>
+        </button>
+        <button class="text-button compact" type="button" data-action="data-manager">
+          <span aria-hidden="true">↥</span> Data
+        </button>
+      </div>
+    </header>
+
+    <div class="workspace-grid">
+      <aside class="folder-panel panel" aria-label="Creative modules">
+        <div class="folder-heading">
+          <span>MY CREATIVE SPACE</span>
+          <button class="tiny-button" type="button" data-action="navigate" data-module="home" aria-label="Home">⌂</button>
+        </div>
+        <nav id="folder-nav" class="folder-nav"></nav>
+        <div class="sidebar-note">
+          <span class="note-spark" aria-hidden="true">✦</span>
+          <p>Small steps.<br>Meaningful work.</p>
+          <span>YOUR PACE, YOUR SPACE</span>
+        </div>
+      </aside>
+
+      <section class="project-toolbar panel" aria-label="Current project">
+        <div class="project-controls">
+          <span class="eyebrow">CURRENT PROJECT</span>
+          <select id="project-select" aria-label="Current project"></select>
+          <button class="tiny-button" type="button" data-action="add-project" aria-label="Add project" title="Add project">＋</button>
+          <button class="tiny-button" type="button" data-action="edit-project" aria-label="Rename project" title="Rename project">✎</button>
+          <span class="toolbar-divider"></span>
+          <select id="stage-select" class="stage-select" aria-label="Project stage"></select>
+        </div>
+        <button class="continue-button" type="button" data-action="continue-project">Continue <span>→</span></button>
+        <div id="week-strip" class="week-strip" aria-label="This week"></div>
+      </section>
+
+      <main id="main-canvas" class="main-canvas panel" tabindex="-1"></main>
+
+      <aside class="today-panel panel" aria-label="Today's tasks">
+        <div class="today-header">
+          <div>
+            <span class="eyebrow">DAILY RHYTHM</span>
+            <h2>Today’s Tasks</h2>
+          </div>
+          <button class="round-add" type="button" data-action="add-task" aria-label="Add task">＋</button>
+        </div>
+        <div id="today-date" class="today-date"></div>
+        <div class="task-tabs" role="tablist" aria-label="Task status">
+          <button type="button" data-action="task-tab" data-tab="open" class="active" role="tab">To do <span id="open-count">0</span></button>
+          <button type="button" data-action="task-tab" data-tab="done" role="tab">Completed <span id="done-count">0</span></button>
+        </div>
+        <div id="today-task-list" class="today-task-list"></div>
+        <div id="today-pagination" class="pagination today-pagination"></div>
+        <div id="today-progress" class="today-progress"></div>
+      </aside>
+    </div>
+
+    <section class="inspiration-panel panel" aria-label="Inspiration timeline">
+      <header class="inspiration-header">
+        <div class="inspiration-title">
+          <span class="title-icon" aria-hidden="true">✦</span>
+          <div><h2>Inspiration Timeline</h2><span>Capture the little things that spark something.</span></div>
+        </div>
+        <div class="timeline-controls">
+          <div class="segmented" role="group" aria-label="Timeline range">
+            <button type="button" data-action="timeline-range" data-range="day">Day</button>
+            <button type="button" data-action="timeline-range" data-range="week" class="active">Week</button>
+            <button type="button" data-action="timeline-range" data-range="month">Month</button>
+          </div>
+          <div class="date-stepper">
+            <button type="button" data-action="timeline-prev" aria-label="Previous date range">‹</button>
+            <button type="button" data-action="timeline-today" id="timeline-label">This week</button>
+            <button type="button" data-action="timeline-next" aria-label="Next date range">›</button>
+          </div>
+          <button class="text-button compact" type="button" data-action="add-inspiration">＋ Add spark</button>
+        </div>
+      </header>
+      <div id="inspiration-grid" class="inspiration-grid"></div>
+    </section>
+  </div>
+
+  <div id="modal-root"></div>
+  <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

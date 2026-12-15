@@ -2,65 +2,77 @@
 
 A small practice project built as a personal creative tool for my own use, primarily on my local computer. This public webpage is an interactive showcase of the workstation.
 
-一个英文界面的本地浏览器个人创作工作台。本阶段交付可点击、可编辑的完整浏览器骨架，不是 Windows 独立桌面版。
+## Live demo
 
-## 运行
+**[Open Annie's work station](https://bemysail0106-dance.github.io/annies-work-station/)**
 
-直接用 Chrome 或 Edge 打开 `index.html`，无需安装依赖或执行构建。
+## About
 
-也可以在本目录启动任意静态 HTTP 服务，再打开对应地址。所有运行资源均在项目目录内；外部工具网站需要联网。
+Annie's work station is an English-language, browser-based personal creative workstation. The current release is a clickable and editable browser application, not a standalone Windows desktop app.
 
-## 本阶段功能
+## Credits and inspiration
 
-- 首页、六个彩色文件夹模块和固定三行灵感轨道。
-- 六个文件夹使用各自的透明小狗贴纸，支持鼠标悬停与键盘焦点反馈。
-- 首页 LET’S CREATE 独立字母仅在本会话首次进入时播放错位回弹；支持单字母拖动、键盘回弹和复位。
-- 小狗主视觉支持桌面鼠标水平眼神跟随、离开后回中、页面隐藏时停止；触屏、减少动态效果或资源失败时使用静态海报。
-- 左上角头像与浏览器 favicon 已替换为配套小狗素材；原始素材 ZIP 未修改。
-- 项目新增、改名、切换和手动阶段调整。
-- 今日任务与计划页共用记录；支持新增、编辑、删除、改日期、完成、撤销完成、逾期任务手动移到今天和分页。
-- 选题池、真实月份内容日历、商单管理。
-- 工具分类、搜索、收藏、自定义资源和外链；字体授权逐项提示。
-- 分类提示词模板、详情和复制示例；不表示已经安装 Agent Skill。
-- 当前项目的链接、提示词和文字素材记录。
-- 作品管理及工作台内交互预览，支持刷新、放大和外部链接。
-- 复盘新增、编辑、详情、关联作品和将下一步转为可回溯待办。
-- 灵感新增、编辑、删除、日／周／月视图和幂等转选题；保留原灵感及日期。
-- 全局搜索、全屏、`localStorage` 浏览器持久化、完整文字 JSON 导出与校验导入。
+The dog in this project is my own pet, Bree. Other visual composition elements are inspired by images and resources found on the internet.
 
-## 数据说明
+## Run locally
 
-数据只保存在当前浏览器、当前站点来源下。直接以 `file://` 打开和通过 `http://127.0.0.1` 打开属于不同存储空间，数据不会自动共享。浏览器存储不等于 Windows 磁盘文件，也不会跨设备同步。
+Open `index.html` directly in Chrome or Edge. No dependencies, installation, or build step is required.
 
-**Data → Export full text backup** 可导出文字记录及 ID 关联。导入会先校验并显示摘要；确认恢复时先导出当前数据，再替换。损坏或不支持的备份不会覆盖当前数据。
+You can also start any static HTTP server in this directory and open the corresponding local address. All application resources are stored within the project directory; an internet connection is required only for external tool websites.
 
-## 后续阶段边界
+## Current features
 
-本轮不包含真实本地文件 Blob 存储、文件内容备份、Windows 独立窗口、磁盘自动备份或端口冲突处理。当前没有招手视频，也不会请求不存在的视频文件。
+- A home page, six color-coded folder modules, and a fixed three-row inspiration timeline.
+- A unique transparent Bree sticker for each folder, with mouse hover and keyboard focus feedback.
+- Individually animated LET'S CREATE letters, with a gentle entrance played only on the first home visit in each browser session. Letters can be dragged, bounced with the keyboard, and reset.
+- Horizontal eye tracking on desktop, returning to center when the pointer leaves. Animation stops when the page is hidden. Touch devices, reduced-motion preferences, and asset failures use a static poster.
+- A Bree avatar in the top-left corner and matching browser icons. The original asset ZIP remains unchanged.
+- Project creation, renaming, switching, and manual stage controls.
+- Shared task records between Today's Tasks and Creative Planning, including creation, editing, deletion, date changes, completion, reopening, manually moving overdue tasks to today, and pagination.
+- A topic pool, a real monthly content calendar, and brand deal management.
+- Tool categories, search, favorites, custom resources, and external links, with individual font licensing reminders.
+- Categorized prompt templates, details, and copyable examples. These templates do not represent installed Agent Skills.
+- Links, prompts, and text-based asset records for the current project.
+- Finished work management and interactive in-app previews, with refresh, expanded view, and external links.
+- Retrospective creation, editing, details, related works, and conversion of next actions into traceable tasks.
+- Inspiration creation, editing, deletion, day/week/month views, and idempotent conversion into topics while preserving the original inspiration and date.
+- Global search, fullscreen mode, browser persistence through `localStorage`, complete text-based JSON export, and validated backup import.
 
-## 文件
+## Data storage
 
-- `index.html`：应用外壳与语义结构。
-- `styles.css`：配色、桌面网格、文件夹、响应式布局和动效。
-- `data.js`：英文演示数据。
-- `app.js`：渲染、交互、日期逻辑、持久化、备份、字母交互和眼神生命周期。
-- `assets/dog-workbench/`：小狗头像、图标、六张 WebP／PNG 贴纸、静态海报及眼神素材。
+Data is stored only in the current browser and under the current site origin. Opening the app through `file://`, `http://127.0.0.1`, or the public demo creates separate storage spaces, and data is not shared automatically between them. Browser storage is not a Windows disk backup and does not sync across devices or visitors.
 
-## 已实测
+**Data → Export full text backup** exports text records and their ID relationships. Import validates the backup and displays a summary first. Confirming a restore exports the current data before replacing it. Corrupted or unsupported backups do not overwrite the current workspace.
 
-- 1280×720 与 1440×900 桌面尺寸的首页和主要模块布局。
-- 新增任务、完成任务、双栏数量同步及进度重算。
-- 灵感首次转选题、原记录保留、重复转化打开已有选题。
-- 复盘下一步确认并生成关联待办。
-- 作品在中央 iframe 中加载，作品区域独立滚动。
-- 项目改名后关联任务保留。
-- 工具分类、字体授权提示、技能详情、素材详情和同日多条日历记录。
-- 刷新后任务与完成状态保留，全局搜索可定位新记录。
-- 文字备份实际导出、有效备份恢复、恢复前自动导出，以及损坏备份不覆盖现有数据。
+## Current scope
 
-- 六张独立贴纸均成功加载，并逐一检查悬停放大、移开恢复；键盘焦点和 Enter 打开栏目正常。
-- 字母拖动松手复位，Enter／Space 回弹和 Escape 复位正常；模块往返不重播入场。
-- 小狗眼神向左、向右和离开回中正常；1280×720 触屏模式使用静态海报，栏目可打开。
-- 临时移走眼神图集后，首页保持完整静态海报；随后已恢复素材并复核正常加载。
+This release does not include real local file Blob storage, file-content backups, a standalone Windows window, automatic disk backups, or port-conflict handling. There is currently no waving animation video, and the app does not request nonexistent video files.
 
-当前浏览器工具不能切换 `prefers-reduced-motion`，因此该模式只完成代码检查，尚未实际模拟。`pointercancel`、丢失 pointer capture、窗口失焦和触屏拖字也未做系统级实测。静止停止动画通过实现逻辑检查，未使用浏览器性能面板采样。外部网站在第三方 iframe 中的可用性尚未实测；这不影响内置交互作品预览。Windows 独立窗口与磁盘存储不属于本轮交付。
+## Project files
+
+- `index.html`: Application shell and semantic structure.
+- `styles.css`: Colors, desktop grid, folders, responsive layout, and animation.
+- `data.js`: English demo data.
+- `app.js`: Rendering, interactions, date logic, persistence, backups, letter interactions, and the eye-tracking lifecycle.
+- `assets/dog-workbench/`: Bree avatar, icons, six WebP/PNG stickers, static poster, and eye-tracking assets.
+
+## Verified
+
+- Home and primary module layouts at 1280×720 and 1440×900 desktop sizes.
+- Task creation and completion, synchronized counts in both task views, and progress recalculation.
+- Initial inspiration-to-topic conversion, preservation of the original record, and opening the existing topic on repeated conversion.
+- Confirmation of a retrospective next action and creation of a linked task.
+- Work previews loading in the central iframe, with independent scrolling in the work area.
+- Linked tasks remaining intact after a project rename.
+- Tool categories, font licensing reminders, skill details, asset details, and multiple calendar entries on the same date.
+- Tasks and completion states persisting after refresh, and global search locating records.
+- Actual text backup export, valid backup restoration, automatic export before restoration, and protection against corrupted backups.
+- Successful loading of all six unique stickers, with individual checks of hover enlargement and restoration. Keyboard focus and Enter successfully open modules.
+- Letter drag release and reset, Enter/Space bounce, and Escape reset. Returning from another module does not replay the entrance.
+- Bree's eyes looking left, right, and back to center. The 1280×720 touch mode displays the static poster, and modules open successfully.
+- Temporarily removing the eye atlas leaves the complete static poster visible. The asset was restored and normal loading was checked again.
+- The public GitHub Pages deployment loads successfully and the Start Creating interaction works.
+
+## Not yet verified
+
+The available browser tool cannot switch `prefers-reduced-motion`, so that mode has been checked in code but not emulated in a live browser. System-level testing has not been performed for `pointercancel`, lost pointer capture, window blur, or touch-based letter dragging. Animation stopping at rest was verified by implementation review rather than browser performance profiling. External website availability inside third-party iframes has not been verified; this does not affect the built-in interactive work previews. A standalone Windows window and disk storage are outside the current release.

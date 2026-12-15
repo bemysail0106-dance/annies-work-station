@@ -8,7 +8,7 @@ A small practice project built as a personal creative tool for my own use, prima
 
 ## About
 
-Annie's work station is an English-language, browser-based personal creative workstation. The current release is a clickable and editable browser application, not a standalone Windows desktop app.
+Annie's work station is a browser-based personal creative workstation. The current release is a clickable and editable browser application, not a standalone Windows desktop app.
 
 ## Credits and inspiration
 
